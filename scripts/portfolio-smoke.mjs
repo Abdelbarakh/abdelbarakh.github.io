@@ -17,6 +17,17 @@ try {
     await page.goto(base);
     const filters=page.locator('#projects .filter'), projects=page.locator('#projects .project[data-group]');
     assert.equal(await projects.count(),9);
+    const locale=page.locator('#studio-language');
+    assert.equal(await locale.locator('option').count(),11);
+    await locale.selectOption('ar');
+    assert.equal(await page.locator('html').getAttribute('dir'),'rtl');
+    assert.equal(await page.locator('#projects h2').textContent(),'المشاريع');
+    assert.equal(await projects.nth(8).locator('h3').textContent(),'ZellijDesk');
+    await locale.selectOption('ja');
+    assert.equal(await page.locator('html').getAttribute('lang'),'ja');
+    assert.equal(await page.locator('#projects h2').textContent(),'プロジェクト');
+    await locale.selectOption('en');
+    assert.equal(await page.locator('#projects h2').textContent(),'Projects');
     const resources=page.locator('section:not(#projects) .project');
     assert.equal(await resources.count(),3);
     for(const [filter,count] of [['engineering',2],['ai',7],['all',9]]){
