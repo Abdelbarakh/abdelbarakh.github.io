@@ -1,0 +1,54 @@
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {createRequire} from 'node:module';
+import {setTimeout as delay} from 'node:timers/promises';
+const require=createRequire(import.meta.url);
+const {chromium}=require('playwright');
+const root=process.argv[2]||'.';
+const port=18765, base='http://127.0.0.1:'+port;
+const server=spawn('python3',['-m','http.server',String(port),'--bind','127.0.0.1','--directory',root],{stdio:'ignore'});
+let browser;
+try {
+  for(let i=0;i<50;i++){try{if((await fetch(base)).ok)break}catch{};await delay(100)}
+  browser=await chromium.launch({headless:true});
+  for(const width of [1440,390,320]){
+    const context=await browser.newContext({viewport:{width,height:900},colorScheme:'light'});
+    const page=await context.newPage();
+    await page.goto(base);
+    const filters=page.locator('#projects .filter'), projects=page.locator('#projects .project[data-group]');
+    assert.equal(await projects.count(),8);
+    const resources=page.locator('section:not(#projects) .project');
+    assert.equal(await resources.count(),3);
+    for(const [filter,count] of [['engineering',2],['ai',6],['all',8]]){
+      await page.locator('#projects [data-filter="'+filter+'"]').click();
+      assert.equal(await projects.filter({visible:true}).count(),count);
+      assert.equal(await resources.filter({visible:true}).count(),3,'Resources must not disappear');
+    }
+    const links=await projects.locator('a').evaluateAll(as=>as.filter(a=>a.textContent==='Case Study').map(a=>a.getAttribute('href')));
+    assert.equal(new Set(links).size,8);
+    await page.locator('#theme').click();
+    assert(await page.locator('html').evaluate(el=>el.classList.contains('dark')));
+    for(const link of links){
+      const response=await page.goto(base+link);
+      assert.equal(response.status(),200);
+      assert.equal(await page.locator('h1').count(),1);
+      assert(await page.getByRole('heading',{name:'Verified results'}).isVisible());
+      assert(await page.getByRole('heading',{name:'Limitations & next steps'}).isVisible());
+      assert(await page.getByRole('link',{name:'Technical deep-dive'}).first().isVisible());
+      assert(await page.locator('html').evaluate(el=>el.classList.contains('dark')));
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Case page overflow: '+link+' at '+width);
+      const mark=await page.locator('header .brand .mark').boundingBox();
+      assert(mark.x>=0&&mark.x+mark.width<=width,'Header mark overflow');
+      await page.locator('#theme').click();assert(await page.locator('html').evaluate(el=>el.classList.contains('light')));
+      await page.locator('#theme').click();
+    }
+    for(const path of ['/lab/','/blog/','/benchmarks/','/status/']){
+      assert.equal((await page.goto(base+path)).status(),200);
+      assert.equal(await page.locator('header a[href="/#about"]').count(),1);
+      const mark=await page.locator('header .brand .mark').boundingBox();
+      assert(mark.x>=0&&mark.x+mark.width<=width,'Header mark overflow: '+path);
+    }
+    console.log('PASS viewport '+width+': filters, resource visibility, 8 case pages, theme persistence/toggle and studio navigation.');
+    await context.close();
+  }
+} finally {await browser?.close();server.kill();}
