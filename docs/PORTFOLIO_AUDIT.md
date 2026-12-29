@@ -24,7 +24,7 @@ Eight other public repositories: README.md, docs/CASE_STUDY.md; five also change
 
 - [Initial revision](https://github.com/Abdelbarakh/abdelbarakh.github.io/commit/887c706c5579788b3b28ceffd4357df4c9d8c516), [run 36](https://github.com/Abdelbarakh/abdelbarakh.github.io/actions/runs/52572885314): locale regressions passed; Playwright desktop 1440 and mobile 390 passed; 320 px German homepage overflow failed, deployment correctly skipped.
 - [CSS fix](https://github.com/Abdelbarakh/abdelbarakh.github.io/commit/fad7fabd9c67754855ef3189d4ae49d749f77ab1), [run 37](https://github.com/Abdelbarakh/abdelbarakh.github.io/actions/runs/52573410974): completed successfully, including desktop/mobile browser checks and Pages deployment.
-- [Latest studio Actions](https://github.com/Abdelbarakh/abdelbarakh.github.io/actions): post-deployment demo checks and screenshots are configured in the subsequent audit commit. Inspect its actual run result before treating it as passing.
+- [Run 38](https://github.com/Abdelbarakh/abdelbarakh.github.io/actions/runs/52573947559) at [audit and live test revision](https://github.com/Abdelbarakh/abdelbarakh.github.io/commit/69ae5df76e3a943345a144064abd54cbe074247d): **success**. All ten dictionary checks, 1440/390/320 px portfolio checks, Pages deployment, all eight public demo interactions, AbdOps guide and deployed mobile locale persistence passed. [Screenshot artifact](https://github.com/Abdelbarakh/abdelbarakh.github.io/actions/runs/52573947559/artifacts/18167111656) contains six captured screens. Published status snapshot observed 12/12 endpoints returning HTTP 200; no backend availability is inferred.
 
 ## Project CI evidence after documentation commits
 
@@ -62,7 +62,7 @@ Each result was observed against the deployed URL using a real browser and synth
 
 ## Screenshots and limitations
 
-Existing source screenshot: [ZellijDesk browser capture](https://abdelbarakh.github.io/ZellijDesk/about/preview-dark.jpg). The new live smoke workflow captures desktop light/dark, Desk case/demo and mobile Arabic/German in its `portfolio-live-qa-screenshots` artifact; see [Actions](https://github.com/Abdelbarakh/abdelbarakh.github.io/actions). A before/after visual capture of the portfolio itself was not archived in this pass.
+Existing source screenshot: [ZellijDesk browser capture](https://abdelbarakh.github.io/ZellijDesk/about/preview-dark.jpg). The new live smoke workflow captures desktop light/dark, Desk case/demo and mobile Arabic/German in its `portfolio-live-qa-screenshots` artifact; see [run 38 screenshot artifact](https://github.com/Abdelbarakh/abdelbarakh.github.io/actions/runs/52573947559/artifacts/18167111656). A before/after visual capture of the portfolio itself was not archived in this pass.
 
 The dictionaries are partly machine-translated and some high-risk strings deliberately retain English. Full native-speaker review, RTL across every demo, all locale/file combinations, screen-reader and WCAG conformance audits, secret scanning of complete Git histories, full Docker integration, real LLM evaluation, performance profiling and production load testing remain incomplete. Local Chromium launch failed (browser executable missing); GitHub Actions Chromium provided the successful source browser verification. These limitations are not evidence of failure of untested features, nor a pass.
 
