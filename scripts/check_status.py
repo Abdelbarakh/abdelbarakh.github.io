@@ -8,7 +8,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 BASE = "https://abdelbarakh.github.io/"
-ENDPOINTS = [("Zellij Studio", "", "Zellij Studio"), ("Studio Lab", "lab/", "Zellij Studio Lab"), ("RepoCity", "RepoCity/", "RepoCity"), ("ZellijProcess", "ZellijProcess/", "ZellijProcess"), ("ZellijGate", "zellijgate/app/", "ZellijGate"), ("ZellijKnowledge", "ZellijKnowledge/app/", "ZellijKnowledge"), ("ZellijMemory", "ZellijMemory/app/", "ZellijMemory"), ("ZellijGraph", "ZellijGraph/app/", "ZellijGraph"), ("ZellijMonitor", "ZellijMonitor/app/", "ZellijMonitor"), ("AbdOps Core", "AbdOps-Core/", "AbdOps Core")]
+ENDPOINTS = [("Zellij Studio", "", "Zellij Studio"), ("Studio Lab", "lab/", "Zellij Studio Lab"), ("RepoCity", "RepoCity/", "RepoCity"), ("ZellijProcess", "ZellijProcess/", "ZellijProcess"), ("ZellijGate", "zellijgate/app/", "ZellijGate"), ("ZellijKnowledge", "ZellijKnowledge/app/", "ZellijKnowledge"), ("ZellijMemory", "ZellijMemory/app/", "ZellijMemory"), ("ZellijGraph", "ZellijGraph/app/", "ZellijGraph"), ("ZellijMonitor", "ZellijMonitor/app/", "ZellijMonitor"), ("AbdOps Core (guide)", "AbdOps-Core/", "AbdOps Core"), ("ZellijDesk", "ZellijDesk/", "ZellijDesk"), ("ZellijDesk (overview)", "ZellijDesk/about/", "ZellijDesk")]
 
 def check(entry):
     name, path, marker = entry
@@ -31,7 +31,7 @@ def check(entry):
 def main():
     with ThreadPoolExecutor(max_workers=4) as pool:
         rows = list(pool.map(check, ENDPOINTS))
-    result = {"checked_at": datetime.datetime.now(datetime.timezone.utc).isoformat(), "services": rows}
+    result = {"checked_at": datetime.datetime.now(datetime.timezone.utc).isoformat(), "scope": "public-static-http-only", "services": rows}
     path = Path("_site/status/status.json")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(result, indent=2), encoding="utf-8")

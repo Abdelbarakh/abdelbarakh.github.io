@@ -5,3 +5,6 @@ English is the source. Shared runtime supports English, Arabic (RTL), German, Fr
 ## Published dictionary snapshot
 
 Ten target-language dictionaries contain 1,017 source phrases each, including curated controls and consent text. The public source extraction initially collected 1,016 unique phrases. Generated text was checked for non-empty values, source counts, SHA-256 integrity, product-name preservation and numeric evidence. Phrases that changed protected product names or numbers are retained in English and explicitly flagged; other translations are machine-generated and may have language-quality errors. Dynamically assembled labels not extracted from public source can remain English. English is authoritative; imported user data and code snippets are not sent to translation services. No reader-side model key is required.
+
+## QA safeguards
+The published dictionaries include curated terminology corrections for all supported locales. `scripts/test_locales.py` checks protected identifiers and latency units; uncertain factual translations fall back to the English original, rather than changing benchmark numbers or omitting caveats. Coverage is not a claim of native-speaker review. New phrases require dictionary entries and still display English when unavailable.

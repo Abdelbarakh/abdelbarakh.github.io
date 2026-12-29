@@ -22,10 +22,17 @@ try {
     await locale.selectOption('ar');
     assert.equal(await page.locator('html').getAttribute('dir'),'rtl');
     assert.equal(await page.locator('#projects h2').textContent(),'المشاريع');
-    assert.equal(await projects.nth(8).locator('h3').textContent(),'ZellijDesk');
+    assert.equal(await projects.nth(0).locator('h3').textContent(),'ZellijDesk');
     await locale.selectOption('ja');
     assert.equal(await page.locator('html').getAttribute('lang'),'ja');
     assert.equal(await page.locator('#projects h2').textContent(),'プロジェクト');
+    for(const lang of ['de','fr','es','pt-BR','zh-CN','ja','ko','hi','tr','ar']){
+      await locale.selectOption(lang);
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      assert.equal(await page.locator('html').getAttribute('dir'),lang==='ar'?'rtl':'ltr');
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Homepage overflow: '+lang+' at '+width);
+      await page.reload();assert.equal(await locale.inputValue(),lang);
+    }
     await locale.selectOption('en');
     assert.equal(await page.locator('#projects h2').textContent(),'Projects');
     const resources=page.locator('section:not(#projects) .project');
@@ -39,7 +46,8 @@ try {
     assert.equal(new Set(links).size,9);
     await page.locator('#theme').click();
     assert(await page.locator('html').evaluate(el=>el.classList.contains('dark')));
-    assert(links.includes("https://github.com/Abdelbarakh/ZellijDesk/blob/main/docs/CASE_STUDY.md"));
+    assert(links.includes("/case-studies/zellijdesk/"));
+    assert.equal(links.filter(link=>link.startsWith("/")).length,9);
     for(const link of links.filter(link=>link.startsWith("/"))){
       const response=await page.goto(base+link);
       assert.equal(response.status(),200);
@@ -60,7 +68,7 @@ try {
       const mark=await page.locator('header .brand .mark').boundingBox();
       assert(mark.x>=0&&mark.x+mark.width<=width,'Header mark overflow: '+path);
     }
-    console.log('PASS viewport '+width+': filters, resource visibility, 8 local case pages and ZellijDesk repository case study, theme persistence/toggle and studio navigation.');
+    console.log('PASS viewport '+width+': filters, resource visibility, 9 local case pages, theme persistence/toggle and studio navigation.');
     await context.close();
   }
 } finally {await browser?.close();server.kill();}
