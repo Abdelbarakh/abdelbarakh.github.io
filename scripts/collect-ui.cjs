@@ -1,0 +1,6 @@
+// Extract literal UI phrases from public source. No evaluation of source code.
+const fs=require('node:fs');const ts=require('typescript');const output=new Set();
+function keep(text){text=text.replace(/\s+/g,' ').trim();if(text.length>1&&text.length<=1000&&/[A-Za-z]/.test(text)&&(/\s/.test(text)||/^[A-Z][A-Za-z-]{2,35}$/.test(text))&&!/[{}<>;=]/.test(text)&&!/^https?:/.test(text))output.add(text)}
+function parse(name,code){const f=ts.createSourceFile(name,code,ts.ScriptTarget.Latest,true,name.endsWith('.tsx')?ts.ScriptKind.TSX:name.endsWith('.jsx')?ts.ScriptKind.JSX:name.endsWith('.ts')?ts.ScriptKind.TS:ts.ScriptKind.JS);function visit(n){if(ts.isStringLiteral(n)||ts.isNoSubstitutionTemplateLiteral(n)||ts.isJsxText(n))keep(n.text);if(ts.isTemplateExpression(n)){keep(n.head.text);for(const span of n.templateSpans)keep(span.literal.text)}ts.forEachChild(n,visit)}visit(f);}
+for(const file of process.argv.slice(2)){const s=fs.readFileSync(file,'utf8');if(file.endsWith('.html')){for(const m of s.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)){if(!m[1].includes('const labels=')&&!m[1].includes('const prose='))parse('inline.js',m[1]);}}else parse(file,s);}
+console.log(JSON.stringify([...output]));
