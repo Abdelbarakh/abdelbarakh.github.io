@@ -44,3 +44,12 @@ jobs:
           path: _site
       - uses: actions/deploy-pages@v4
         id: deployment
+      - name: Verify published demos and capture screenshots
+        if: github.event_name != 'schedule'
+        run: NODE_PATH="$RUNNER_TEMP/portfolio-browser/node_modules" node scripts/live-smoke.mjs qa-screenshots
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name != 'schedule'
+        with:
+          name: portfolio-live-qa-screenshots
+          path: qa-screenshots/
+          if-no-files-found: warn
