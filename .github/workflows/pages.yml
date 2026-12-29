@@ -2,6 +2,8 @@ name: Deploy Zellij Studio
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '15 */3 * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,6 +26,9 @@ jobs:
           mkdir -p _site
           cp index.html sitemap.xml robots.txt .nojekyll _site/
           cp -r lab _site/lab
+          cp -r blog benchmarks status _site/
+          python3 scripts/check_status.py
+          test -s _site/status/status.json
           test -s _site/index.html
           test -s _site/lab/index.html
       - uses: actions/upload-pages-artifact@v3

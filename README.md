@@ -15,3 +15,7 @@ Independent open-source engineering tools by Abdelbarakh.
 - [ZellijMonitor](https://abdelbarakh.github.io/ZellijMonitor/app/) — An open-source agent telemetry simulator for tool-call outcomes, latency, token usage and estimated costs.
 - [ZellijProcess](https://abdelbarakh.github.io/ZellijProcess/) — An interactive browser-based process mining workbench for event logs, process variants, elapsed time and replay.
 - [RepoCity](https://abdelbarakh.github.io/RepoCity/) — An interactive 3D GitHub repository visualizer for exploring source files, modules, dependencies and architecture metrics.
+
+[Research Lab](https://abdelbarakh.github.io/lab/) · [Engineering journal](https://abdelbarakh.github.io/blog/) · [Benchmark center](https://abdelbarakh.github.io/benchmarks/) · [Service status](https://abdelbarakh.github.io/status/)
+
+Public status checks run every three hours, subject to runner availability, and during deployment. Results are HTTP probe snapshots, not an uptime guarantee.
