@@ -16,19 +16,20 @@ try {
     const page=await context.newPage();
     await page.goto(base);
     const filters=page.locator('#projects .filter'), projects=page.locator('#projects .project[data-group]');
-    assert.equal(await projects.count(),8);
+    assert.equal(await projects.count(),9);
     const resources=page.locator('section:not(#projects) .project');
     assert.equal(await resources.count(),3);
-    for(const [filter,count] of [['engineering',2],['ai',6],['all',8]]){
+    for(const [filter,count] of [['engineering',2],['ai',7],['all',9]]){
       await page.locator('#projects [data-filter="'+filter+'"]').click();
       assert.equal(await projects.filter({visible:true}).count(),count);
       assert.equal(await resources.filter({visible:true}).count(),3,'Resources must not disappear');
     }
     const links=await projects.locator('a').evaluateAll(as=>as.filter(a=>a.textContent==='Case Study').map(a=>a.getAttribute('href')));
-    assert.equal(new Set(links).size,8);
+    assert.equal(new Set(links).size,9);
     await page.locator('#theme').click();
     assert(await page.locator('html').evaluate(el=>el.classList.contains('dark')));
-    for(const link of links){
+    assert(links.includes("https://github.com/Abdelbarakh/ZellijDesk/blob/main/docs/CASE_STUDY.md"));
+    for(const link of links.filter(link=>link.startsWith("/"))){
       const response=await page.goto(base+link);
       assert.equal(response.status(),200);
       assert.equal(await page.locator('h1').count(),1);
@@ -48,7 +49,7 @@ try {
       const mark=await page.locator('header .brand .mark').boundingBox();
       assert(mark.x>=0&&mark.x+mark.width<=width,'Header mark overflow: '+path);
     }
-    console.log('PASS viewport '+width+': filters, resource visibility, 8 case pages, theme persistence/toggle and studio navigation.');
+    console.log('PASS viewport '+width+': filters, resource visibility, 8 local case pages and ZellijDesk repository case study, theme persistence/toggle and studio navigation.');
     await context.close();
   }
 } finally {await browser?.close();server.kill();}
