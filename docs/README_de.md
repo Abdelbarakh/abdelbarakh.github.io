@@ -1,6 +1,6 @@
 # Zellij Studio
 
-[English](../README.md) · [العربية](README_ar.md) · **Deutsch** · [Français](README_fr.md) · [हिन्दी](README_hi.md) · [Español](README_es.md) · [Português (Brasil)](README_pt-BR.md) · [简体中文](README_zh-CN.md) · [日本語](README_ja.md) · [한국어](README_ko.md)
+[English](../README.md) · [العربية](README_ar.md) · **Deutsch** · [Français](README_fr.md) · [हिन्दी](README_hi.md) · [Español](README_es.md) · [Português (Brasil)](README_pt-BR.md) · [简体中文](README_zh-CN.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Türkçe](README_tr.md)
 
 ## Überblick
 
@@ -13,6 +13,7 @@ Zellij Studio entwickelt unabhängige Open-Source-Werkzeuge für Softwarearchite
 - **[ZellijMonitor](https://abdelbarakh.github.io/ZellijMonitor/app/)** — ZellijMonitor untersucht simulierte Agententelemetrie: Tool-Aufrufe, Ergebnisse, p95-Latenz, Token und geschätzte Kosten.
 - **[ZellijProcess](https://abdelbarakh.github.io/ZellijProcess/)** — ZellijProcess analysiert CSV-Ereignisprotokolle im Browser: direkt aufeinanderfolgende Aktivitäten, Prozessvarianten, Filter, Warteabstände, Zeitachsen-Replay und CSV-/JSON-Export.
 - **[RepoCity](https://abdelbarakh.github.io/RepoCity/)** — RepoCity stellt Quellcode als interaktive 3D-Stadt dar: Bezirke sind Module, Gebäude sind Dateien, Verbindungen sind erkannte Importe.
+- **[ZellijDesk](https://abdelbarakh.github.io/ZellijDesk/)** — RAG-basierter IT-Service-Desk mit Ticketklassifizierung, Wissensabruf und menschlicher Freigabe.
 
 [Browser-Demo öffnen](https://abdelbarakh.github.io/)
 

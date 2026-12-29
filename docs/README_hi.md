@@ -1,6 +1,6 @@
 # Zellij Studio
 
-[English](../README.md) · [العربية](README_ar.md) · [Deutsch](README_de.md) · [Français](README_fr.md) · **हिन्दी** · [Español](README_es.md) · [Português (Brasil)](README_pt-BR.md) · [简体中文](README_zh-CN.md) · [日本語](README_ja.md) · [한국어](README_ko.md)
+[English](../README.md) · [العربية](README_ar.md) · [Deutsch](README_de.md) · [Français](README_fr.md) · **हिन्दी** · [Español](README_es.md) · [Português (Brasil)](README_pt-BR.md) · [简体中文](README_zh-CN.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Türkçe](README_tr.md)
 
 ## परिचय
 
@@ -13,6 +13,7 @@ Zellij Studio सॉफ़्टवेयर आर्किटेक्चर, 
 - **[ZellijMonitor](https://abdelbarakh.github.io/ZellijMonitor/app/)** — ZellijMonitor सिमुलेटेड एजेंट टेलीमेट्री दिखाता है: टूल कॉल, परिणाम, p95 लेटेंसी, टोकन और अनुमानित लागत। एजेंट, टूल और परिणाम के अनुसार फ़िल्टर करें। डेटा और दरें उदाहरण मात्र हैं; लाइव SDK, असली टूल निष्पादन और प्रोडक्शन मॉनिटरिंग नहीं है।.
 - **[ZellijProcess](https://abdelbarakh.github.io/ZellijProcess/)** — ZellijProcess ब्राउज़र में CSV इवेंट लॉग का विश्लेषण करता है: सीधे अनुवर्ती गतिविधियाँ, प्रक्रिया वेरिएंट, फ़िल्टर, समय अंतराल, टाइमलाइन रीप्ले और CSV/JSON एक्सपोर्ट। सर्वर या खाता आवश्यक नहीं। समय अंतराल प्रतीक्षा का प्रमाण नहीं; BPMN या अनुरूपता जाँच उपलब्ध नहीं।.
 - **[RepoCity](https://abdelbarakh.github.io/RepoCity/)** — RepoCity सोर्स कोड को इंटरैक्टिव 3D शहर में दिखाता है — ज़िले मॉड्यूल, इमारतें फ़ाइलें और कनेक्शन पहचाने गए इम्पोर्ट हैं। फ़िल्टर और चार्ट विश्लेषण में मदद करते हैं। वेब संस्करण सीमित शाब्दिक अनुमान लगाता है; स्थानीय बैकएंड Python AST और Git इतिहास जोड़ता है। कोड निष्पादित नहीं होता; सुरक्षा संकेत अनुमानाधारित हैं।.
+- **[ZellijDesk](https://abdelbarakh.github.io/ZellijDesk/)** — ज्ञान पुनर्प्राप्ति, टिकट वर्गीकरण और मानव अनुमोदन वाला आईटी सेवा डेस्क।
 
 [वेब डेमो खोलें](https://abdelbarakh.github.io/)
 

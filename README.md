@@ -1,7 +1,7 @@
 # Zellij Studio
 
 <!-- zellij-language-nav -->
-**English** · [العربية](docs/README_ar.md) · [Deutsch](docs/README_de.md) · [Français](docs/README_fr.md) · [हिन्दी](docs/README_hi.md) · [Español](docs/README_es.md) · [Português (Brasil)](docs/README_pt-BR.md) · [简体中文](docs/README_zh-CN.md) · [日本語](docs/README_ja.md) · [한국어](docs/README_ko.md)
+**English** · [العربية](docs/README_ar.md) · [Deutsch](docs/README_de.md) · [Français](docs/README_fr.md) · [हिन्दी](docs/README_hi.md) · [Español](docs/README_es.md) · [Português (Brasil)](docs/README_pt-BR.md) · [简体中文](docs/README_zh-CN.md) · [日本語](docs/README_ja.md) · [한국어](docs/README_ko.md) · [Türkçe](docs/README_tr.md)
 <!-- /zellij-language-nav -->
 
 Independent open-source engineering tools by Abdelbarakh.
@@ -17,6 +17,8 @@ Independent open-source engineering tools by Abdelbarakh.
 - [RepoCity](https://abdelbarakh.github.io/RepoCity/) — An interactive 3D GitHub repository visualizer for exploring source files, modules, dependencies and architecture metrics.
 
 - [AbdOps Core](https://abdelbarakh.github.io/AbdOps-Core/) — Telegram-first AI research intelligence agent with arXiv MCP, GitHub Actions and optional Codex enrichment (English-only bot output).
+
+- [ZellijDesk](https://abdelbarakh.github.io/ZellijDesk/) — RAG-assisted IT service desk with ticket classification, knowledge retrieval and human approval.
 
 [Research Lab](https://abdelbarakh.github.io/lab/) · [Engineering journal](https://abdelbarakh.github.io/blog/) · [Benchmark center](https://abdelbarakh.github.io/benchmarks/) · [Service status](https://abdelbarakh.github.io/status/)
 

@@ -1,6 +1,6 @@
 # Zellij Studio
 
-[English](../README.md) · [العربية](README_ar.md) · [Deutsch](README_de.md) · [Français](README_fr.md) · [हिन्दी](README_hi.md) · [Español](README_es.md) · [Português (Brasil)](README_pt-BR.md) · [简体中文](README_zh-CN.md) · **日本語** · [한국어](README_ko.md)
+[English](../README.md) · [العربية](README_ar.md) · [Deutsch](README_de.md) · [Français](README_fr.md) · [हिन्दी](README_hi.md) · [Español](README_es.md) · [Português (Brasil)](README_pt-BR.md) · [简体中文](README_zh-CN.md) · **日本語** · [한국어](README_ko.md) · [Türkçe](README_tr.md)
 
 ## 概要
 
@@ -13,6 +13,7 @@ Zellij Studio はソフトウェアアーキテクチャ、プロセス分析、
 - **[ZellijMonitor](https://abdelbarakh.github.io/ZellijMonitor/app/)** — ZellijMonitor は模擬エージェントのツール呼び出し、結果、p95 レイテンシ、トークン、推定コストを分析します。
 - **[ZellijProcess](https://abdelbarakh.github.io/ZellijProcess/)** — ZellijProcess はブラウザ内で CSV イベントログを分析します。
 - **[RepoCity](https://abdelbarakh.github.io/RepoCity/)** — RepoCity はソースコードを対話型 3D 都市として表現します。
+- **[ZellijDesk](https://abdelbarakh.github.io/ZellijDesk/)** — 知識検索、チケット分類、人間の承認を備えた IT サービスデスク。
 
 [ブラウザ版デモを開く](https://abdelbarakh.github.io/)
 

@@ -1,6 +1,6 @@
 # Zellij Studio
 
-[English](../README.md) · [العربية](README_ar.md) · [Deutsch](README_de.md) · [Français](README_fr.md) · [हिन्दी](README_hi.md) · [Español](README_es.md) · [Português (Brasil)](README_pt-BR.md) · [简体中文](README_zh-CN.md) · [日本語](README_ja.md) · **한국어**
+[English](../README.md) · [العربية](README_ar.md) · [Deutsch](README_de.md) · [Français](README_fr.md) · [हिन्दी](README_hi.md) · [Español](README_es.md) · [Português (Brasil)](README_pt-BR.md) · [简体中文](README_zh-CN.md) · [日本語](README_ja.md) · **한국어** · [Türkçe](README_tr.md)
 
 ## 개요
 
@@ -13,6 +13,7 @@ Zellij Studio는 소프트웨어 아키텍처, 프로세스 분석, AI 보안 �
 - **[ZellijMonitor](https://abdelbarakh.github.io/ZellijMonitor/app/)** — ZellijMonitor는 시뮬레이션된 에이전트 텔레메트리의 도구 호출, 결과, p95 지연 시간, 토큰 및 예상 비용을 분석합니다.
 - **[ZellijProcess](https://abdelbarakh.github.io/ZellijProcess/)** — ZellijProcess는 브라우저에서 CSV 이벤트 로그를 분석합니다.
 - **[RepoCity](https://abdelbarakh.github.io/RepoCity/)** — RepoCity는 소스 코드를 상호작용 가능한 3D 도시로 보여 줍니다.
+- **[ZellijDesk](https://abdelbarakh.github.io/ZellijDesk/)** — 지식 검색, 티켓 분류 및 사람의 승인을 지원하는 IT 서비스 데스크.
 
 [브라우저 데모 열기](https://abdelbarakh.github.io/)
 

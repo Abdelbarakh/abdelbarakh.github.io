@@ -1,6 +1,6 @@
 # Zellij Studio
 
-[English](../README.md) · **العربية** · [Deutsch](README_de.md) · [Français](README_fr.md) · [हिन्दी](README_hi.md) · [Español](README_es.md) · [Português (Brasil)](README_pt-BR.md) · [简体中文](README_zh-CN.md) · [日本語](README_ja.md) · [한국어](README_ko.md)
+[English](../README.md) · **العربية** · [Deutsch](README_de.md) · [Français](README_fr.md) · [हिन्दी](README_hi.md) · [Español](README_es.md) · [Português (Brasil)](README_pt-BR.md) · [简体中文](README_zh-CN.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Türkçe](README_tr.md)
 
 ## نظرة عامة
 
@@ -13,6 +13,7 @@
 - **[ZellijMonitor](https://abdelbarakh.github.io/ZellijMonitor/app/)** — يتيح ZellijMonitor فحص قياسات محاكاة الوكلاء: استدعاءات الأدوات والنتائج وزمن الاستجابة p95 والرموز والتكلفة التقديرية.
 - **[ZellijProcess](https://abdelbarakh.github.io/ZellijProcess/)** — يحلل ZellijProcess سجلات أحداث CSV في المتصفح: الأنشطة المتتالية ومتغيرات المسار والمرشحات والفواصل الزمنية وإعادة تشغيل الأحداث وتصدير CSV وJSON.
 - **[RepoCity](https://abdelbarakh.github.io/RepoCity/)** — يمثل RepoCity الشفرة المصدرية كمدينة ثلاثية الأبعاد تفاعلية: الأحياء للوحدات والمباني للملفات والروابط للاستيرادات المكتشفة.
+- **[ZellijDesk](https://abdelbarakh.github.io/ZellijDesk/)** — مكتب دعم تقني قائم على استرجاع المعرفة وتصنيف التذاكر والموافقة البشرية.
 
 [فتح النسخة التفاعلية](https://abdelbarakh.github.io/)
 
