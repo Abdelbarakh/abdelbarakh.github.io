@@ -8,7 +8,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 BASE = "https://abdelbarakh.github.io/"
-ENDPOINTS = [("Zellij Studio", "", "Zellij Studio"), ("Studio Lab", "lab/", "Zellij Studio Lab"), ("RepoCity", "RepoCity/", "RepoCity"), ("ZellijProcess", "ZellijProcess/", "ZellijProcess"), ("ZellijGate", "zellijgate/app/", "ZellijGate"), ("ZellijKnowledge", "ZellijKnowledge/app/", "ZellijKnowledge"), ("ZellijMemory", "ZellijMemory/app/", "ZellijMemory"), ("ZellijGraph", "ZellijGraph/app/", "ZellijGraph"), ("ZellijMonitor", "ZellijMonitor/app/", "ZellijMonitor")]
+ENDPOINTS = [("Zellij Studio", "", "Zellij Studio"), ("Studio Lab", "lab/", "Zellij Studio Lab"), ("RepoCity", "RepoCity/", "RepoCity"), ("ZellijProcess", "ZellijProcess/", "ZellijProcess"), ("ZellijGate", "zellijgate/app/", "ZellijGate"), ("ZellijKnowledge", "ZellijKnowledge/app/", "ZellijKnowledge"), ("ZellijMemory", "ZellijMemory/app/", "ZellijMemory"), ("ZellijGraph", "ZellijGraph/app/", "ZellijGraph"), ("ZellijMonitor", "ZellijMonitor/app/", "ZellijMonitor"), ("AbdOps Core", "abdops/", "AbdOps Core")]
 
 def check(entry):
     name, path, marker = entry

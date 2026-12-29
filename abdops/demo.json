@@ -1,0 +1,93 @@
+[
+  {
+    "title": "Agent orchestration prototype",
+    "source": "Demo SDK Lab",
+    "date": "2026-12-29",
+    "summary": "Tool calling and guardrail evaluation",
+    "url": "https://example.com/abdops-demo/1"
+  },
+  {
+    "title": "Retrieval memory checkpoint",
+    "source": "Demo Research Lab",
+    "date": "2026-12-28",
+    "summary": "Memory and retrieval benchmark",
+    "url": "https://example.com/abdops-demo/2"
+  },
+  {
+    "title": "Sandbox policy experiments",
+    "source": "Demo Security Lab",
+    "date": "2026-12-27",
+    "summary": "Agent security evaluation",
+    "url": "https://example.com/abdops-demo/3"
+  },
+  {
+    "title": "Model inference adapter",
+    "source": "Demo Model Lab",
+    "date": "2026-12-26",
+    "summary": "Model inference and training",
+    "url": "https://example.com/abdops-demo/4"
+  },
+  {
+    "title": "Agent evaluation harness",
+    "source": "Demo SDK Lab",
+    "date": "2026-12-25",
+    "summary": "Reproducible agent evaluation",
+    "url": "https://example.com/abdops-demo/5"
+  },
+  {
+    "title": "Retrieval quality suite",
+    "source": "Demo Research Lab",
+    "date": "2026-12-24",
+    "summary": "Retrieval dataset and RAG evaluation",
+    "url": "https://example.com/abdops-demo/6"
+  },
+  {
+    "title": "Model runtime notes",
+    "source": "Demo Model Lab",
+    "date": "2026-12-23",
+    "summary": "Model inference",
+    "url": "https://example.com/abdops-demo/7"
+  },
+  {
+    "title": "Agent tools baseline",
+    "source": "Demo SDK Lab",
+    "date": "2026-12-20",
+    "summary": "Agent orchestration",
+    "url": "https://example.com/abdops-demo/8"
+  },
+  {
+    "title": "Memory baseline",
+    "source": "Demo Research Lab",
+    "date": "2026-12-18",
+    "summary": "Memory retrieval",
+    "url": "https://example.com/abdops-demo/9"
+  },
+  {
+    "title": "Model benchmark",
+    "source": "Demo Model Lab",
+    "date": "2026-12-17",
+    "summary": "Model benchmark",
+    "url": "https://example.com/abdops-demo/10"
+  },
+  {
+    "title": "Guardrail baseline",
+    "source": "Demo Security Lab",
+    "date": "2026-12-14",
+    "summary": "Security guardrail",
+    "url": "https://example.com/abdops-demo/11"
+  },
+  {
+    "title": "Evaluation toolkit",
+    "source": "Demo SDK Lab",
+    "date": "2026-12-12",
+    "summary": "Evaluation",
+    "url": "https://example.com/abdops-demo/12"
+  },
+  {
+    "title": "Model research",
+    "source": "Demo Research Lab",
+    "date": "2026-12-10",
+    "summary": "Model training",
+    "url": "https://example.com/abdops-demo/13"
+  }
+]

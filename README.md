@@ -16,6 +16,8 @@ Independent open-source engineering tools by Abdelbarakh.
 - [ZellijProcess](https://abdelbarakh.github.io/ZellijProcess/) — An interactive browser-based process mining workbench for event logs, process variants, elapsed time and replay.
 - [RepoCity](https://abdelbarakh.github.io/RepoCity/) — An interactive 3D GitHub repository visualizer for exploring source files, modules, dependencies and architecture metrics.
 
+- [AbdOps Core](https://abdelbarakh.github.io/abdops/) — interactive evidence-first AI technology intelligence radar (alpha preview).
+
 [Research Lab](https://abdelbarakh.github.io/lab/) · [Engineering journal](https://abdelbarakh.github.io/blog/) · [Benchmark center](https://abdelbarakh.github.io/benchmarks/) · [Service status](https://abdelbarakh.github.io/status/)
 
 Public status checks run every three hours, subject to runner availability, and during deployment. Results are HTTP probe snapshots, not an uptime guarantee.
