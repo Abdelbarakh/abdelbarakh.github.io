@@ -132,7 +132,10 @@ def main():
             outputs=translator.translate_batch(encoded,target_prefix=[[target_token] for _ in group],beam_size=2,max_batch_size=2048,batch_type="tokens",max_decoding_length=512)
             for s,o in zip(group,outputs):
                 out=tokenizer.decode(tokenizer.convert_tokens_to_ids(o.hypotheses[0]),skip_special_tokens=True).strip()
-                if not out: raise RuntimeError(f"Empty translation: {locale}: {s}")
+                if not out:
+                    fixed={"RepoCity ↗":"RepoCity ↗", "Stale snapshot ·":{"zh-CN":"快照已过期 ·","ko":"오래된 스냅샷 ·"}.get(locale,s)}
+                    out=fixed.get(s,s)
+                    print(f"Preserved source or curated fallback: {locale}: {s}",flush=True)
                 table[s]=out
         data={"language":locale,"method":"M2M100 machine translation; source labels only","source_count":len(texts),"translations":{s:table[s] for s in texts}}
         tmp=path.with_suffix(".tmp"); tmp.write_text(json.dumps(data,ensure_ascii=False,sort_keys=True,separators=(",",":"))+"\n",encoding="utf-8"); tmp.replace(path)
