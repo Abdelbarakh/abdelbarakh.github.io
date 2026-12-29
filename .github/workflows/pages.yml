@@ -23,7 +23,9 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html sitemap.xml robots.txt .nojekyll _site/
+          cp -r lab _site/lab
           test -s _site/index.html
+          test -s _site/lab/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
