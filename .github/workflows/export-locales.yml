@@ -1,0 +1,43 @@
+name: Export generated public locale dictionaries (read-only)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/export-locales.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        locale: [ar, de, fr, es, pt-BR, zh-CN, ja, ko, hi, tr]
+    steps:
+      - name: Wait for the requested public translation run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run watch 52546469343 --repo "${{ github.repository }}" --exit-status --interval 15
+      - name: Read generated artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download 52546469343 --repo "${{ github.repository }}" --name "locale-${{ matrix.locale }}" --dir generated
+      - name: Export public dictionary as chunks for manual review
+        env:
+          LOCALE: ${{ matrix.locale }}
+        run: |
+          python - <<'PY'
+          import base64, gzip, hashlib, json, os, pathlib
+          p=pathlib.Path('generated')/(os.environ['LOCALE']+'.json')
+          data=p.read_bytes()
+          d=json.loads(data)
+          assert d['language']==os.environ['LOCALE'] and len(d['translations'])==d['source_count']>100
+          encoded=base64.b64encode(gzip.compress(data,mtime=0)).decode()
+          print('LOCALE_SHA256:'+hashlib.sha256(data).hexdigest())
+          for i in range(0,len(encoded),3000):
+              print('LOCALE_CHUNK:%04d:%s'%(i//3000,encoded[i:i+3000]))
+          print('LOCALE_CHUNKS:'+str((len(encoded)+2999)//3000))
+          PY
