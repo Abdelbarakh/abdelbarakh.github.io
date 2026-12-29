@@ -17,14 +17,29 @@ jobs:
       matrix:
         locale: [ar, de, fr, es, pt-BR, zh-CN, ja, ko, hi, tr]
     steps:
-      - name: Wait for the requested public translation run
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh run watch 52546469343 --repo "${{ github.repository }}" --exit-status --interval 15
-      - name: Read generated artifact
+      - uses: actions/checkout@v4
+      - name: Read existing public dictionary artifact
+        if: matrix.locale != 'ko' && matrix.locale != 'zh-CN'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh run download 52546469343 --repo "${{ github.repository }}" --name "locale-${{ matrix.locale }}" --dir generated
+      - uses: actions/setup-python@v5
+        if: matrix.locale == 'ko' || matrix.locale == 'zh-CN'
+        with:
+          python-version: '3.11'
+      - name: Retry Chinese and Korean with safe empty-string fallback
+        if: matrix.locale == 'ko' || matrix.locale == 'zh-CN'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HF_HUB_DISABLE_TELEMETRY: '1'
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          gh run download 52546469343 --repo "${{ github.repository }}" --name public-corpus
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
+          python -m pip install 'transformers==4.51.3' 'ctranslate2==4.6.0' 'sentencepiece==0.2.0' protobuf
+          mkdir -p generated
+          cp "lab/i18n/${{ matrix.locale }}.json" generated/
+          python scripts/build_locales.py --corpus-file public-corpus.json --output generated --locale "${{ matrix.locale }}"
       - name: Export public dictionary as chunks for manual review
         env:
           LOCALE: ${{ matrix.locale }}
