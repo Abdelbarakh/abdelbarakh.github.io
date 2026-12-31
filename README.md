@@ -20,6 +20,8 @@ Independent open-source engineering tools by Abdelbarakh.
 
 - [ZellijDesk](https://abdelbarakh.github.io/ZellijDesk/) — RAG-assisted IT service desk with ticket classification, knowledge retrieval and human approval.
 
+- [ZellijOps](https://abdelbarakh.github.io/ZellijOps/) — Interactive DevSecOps workbench with real browser HTTP probes, CI/CD evidence and a rollback exercise. [Case study](https://abdelbarakh.github.io/case-studies/zellijops/).
+
 [Research Lab](https://abdelbarakh.github.io/lab/) · [Engineering journal](https://abdelbarakh.github.io/blog/) · [Benchmark center](https://abdelbarakh.github.io/benchmarks/) · [Service status](https://abdelbarakh.github.io/status/)
 
 Public status checks run every three hours, subject to runner availability, and during deployment. Results are HTTP probe snapshots, not an uptime guarantee.
