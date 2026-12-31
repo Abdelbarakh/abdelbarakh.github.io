@@ -16,13 +16,13 @@ try {
     const page=await context.newPage();
     await page.goto(base);
     const filters=page.locator('#projects .filter'), projects=page.locator('#projects .project[data-group]');
-    assert.equal(await projects.count(),9);
+    assert.equal(await projects.count(),10);
     const locale=page.locator('#studio-language');
     assert.equal(await locale.locator('option').count(),11);
     await locale.selectOption('ar');
     assert.equal(await page.locator('html').getAttribute('dir'),'rtl');
     assert.equal(await page.locator('#projects h2').textContent(),'المشاريع');
-    assert.equal(await projects.nth(0).locator('h3').textContent(),'ZellijDesk');
+    assert.equal(await projects.nth(0).locator('h3').textContent(),'ZellijOps');
     await locale.selectOption('ja');
     assert.equal(await page.locator('html').getAttribute('lang'),'ja');
     assert.equal(await page.locator('#projects h2').textContent(),'プロジェクト');
@@ -37,17 +37,17 @@ try {
     assert.equal(await page.locator('#projects h2').textContent(),'Projects');
     const resources=page.locator('section:not(#projects) .project');
     assert.equal(await resources.count(),3);
-    for(const [filter,count] of [['engineering',2],['ai',7],['all',9]]){
+    for(const [filter,count] of [['engineering',3],['ai',7],['all',10]]){
       await page.locator('#projects [data-filter="'+filter+'"]').click();
       assert.equal(await projects.filter({visible:true}).count(),count);
       assert.equal(await resources.filter({visible:true}).count(),3,'Resources must not disappear');
     }
     const links=await projects.locator('a').evaluateAll(as=>as.filter(a=>a.textContent==='Case Study').map(a=>a.getAttribute('href')));
-    assert.equal(new Set(links).size,9);
+    assert.equal(new Set(links).size,10);
     await page.locator('#theme').click();
     assert(await page.locator('html').evaluate(el=>el.classList.contains('dark')));
     assert(links.includes("/case-studies/zellijdesk/"));
-    assert.equal(links.filter(link=>link.startsWith("/")).length,9);
+    assert.equal(links.filter(link=>link.startsWith("/")).length,10);
     for(const link of links.filter(link=>link.startsWith("/"))){
       const response=await page.goto(base+link);
       assert.equal(response.status(),200);
@@ -62,13 +62,18 @@ try {
       await page.locator('#theme').click();assert(await page.locator('html').evaluate(el=>el.classList.contains('light')));
       await page.locator('#theme').click();
     }
+    await page.goto(base+'/ZellijOps/');
+    await page.getByRole('button',{name:'Run HTTP probe'}).click();await page.waitForFunction(()=>document.querySelector('#requests').textContent==='1');assert.equal(await page.locator('#status').textContent(),'200');
+    await page.getByRole('button',{name:'Deploy broken image'}).click();assert.match(await page.locator('#release').textContent(),/ImagePullBackOff/);
+    await page.getByRole('button',{name:'Roll back'}).click();assert.match(await page.locator('#release').textContent(),/healthy/);
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'ZellijOps overflow');
     for(const path of ['/lab/','/blog/','/benchmarks/','/status/']){
       assert.equal((await page.goto(base+path)).status(),200);
       assert.equal(await page.locator('header a[href="/#about"]').count(),1);
       const mark=await page.locator('header .brand .mark').boundingBox();
       assert(mark.x>=0&&mark.x+mark.width<=width,'Header mark overflow: '+path);
     }
-    console.log('PASS viewport '+width+': filters, resource visibility, 9 local case pages, theme persistence/toggle and studio navigation.');
+    console.log('PASS viewport '+width+': filters, resource visibility, 10 local case pages, theme persistence/toggle and studio navigation.');
     await context.close();
   }
 } finally {await browser?.close();server.kill();}

@@ -17,11 +17,11 @@ try{
   let ready=false;
   for(let i=0;i<12;i++){
     await go('/?qa='+Date.now());
-    if(await page.locator('#projects .project[data-project="zellijdesk"]').count()){ready=true;break;}
+    if(await page.locator('#projects .project[data-project="zellijops"]').count()){ready=true;break;}
     await delay(5000);
   }
   assert(ready,'Deployed portfolio revision not available');
-  assert.equal(await page.locator('#projects .project').count(),9);
+  assert.equal(await page.locator('#projects .project').count(),10);
   await shot('portfolio-desktop-light');
   await page.locator('#theme').click();
   await shot('portfolio-desktop-dark');
@@ -32,6 +32,8 @@ try{
     assert.equal(await page.locator('html').getAttribute('dir'),locale==='ar'?'rtl':'ltr');
   }
   await go('/case-studies/zellijdesk/');await has('Verified results');await shot('zellijdesk-case-study');
+  await go('/case-studies/zellijops/');await has('Verified results');await shot('zellijops-case-study');
+  await go('/ZellijOps/');await page.getByRole('button',{name:'Run HTTP probe'}).click();await page.waitForFunction(()=>document.querySelector('#requests').textContent==='1');assert.equal(await page.locator('#status').textContent(),'200');await page.getByRole('button',{name:'Deploy broken image'}).click();assert.match(await page.locator('#release').textContent(),/ImagePullBackOff/);await page.getByRole('button',{name:'Roll back'}).click();assert.match(await page.locator('#release').textContent(),/healthy/);await shot('zellijops-workbench');console.log('PASS ZellijOps live static HTTP probe and simulated rollback');
   await go('/status/');await page.getByRole('link',{name:'ZellijDesk',exact:true}).waitFor();await has('Static HTTP probes only; backend services and integrations are not monitored.');
   await go('/RepoCity/');await page.getByRole('button',{name:/Architecture/}).click();await page.getByRole('textbox',{name:'Search files'}).fill('zz-no-match-qa');await has('0 visible files');await page.getByRole('button',{name:'Clear filters'}).click();await has('18 visible files');
   console.log('PASS RepoCity empty and reset');
