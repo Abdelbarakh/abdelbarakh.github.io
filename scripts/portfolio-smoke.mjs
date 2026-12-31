@@ -67,6 +67,7 @@ try {
     await page.getByRole('button',{name:'Deploy broken image'}).click();assert.match(await page.locator('#release').textContent(),/ImagePullBackOff/);
     await page.getByRole('button',{name:'Roll back'}).click();assert.match(await page.locator('#release').textContent(),/healthy/);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'ZellijOps overflow');
+    await page.goto(base+'/ZellijOps/v2/');await page.locator('#run').click();assert.match(await page.locator('#result').textContent(),/503/);await page.locator('#recover').click();assert(!/503/.test(await page.locator('#result').textContent()));assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
     for(const path of ['/lab/','/blog/','/benchmarks/','/status/']){
       assert.equal((await page.goto(base+path)).status(),200);
       assert.equal(await page.locator('header a[href="/#about"]').count(),1);
