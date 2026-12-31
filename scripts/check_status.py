@@ -8,7 +8,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 BASE = "https://abdelbarakh.github.io/"
-ENDPOINTS = [("Zellij Studio", "", "Zellij Studio"), ("Studio Lab", "lab/", "Zellij Studio Lab"), ("RepoCity", "RepoCity/", "RepoCity"), ("ZellijProcess", "ZellijProcess/", "ZellijProcess"), ("ZellijGate", "zellijgate/app/", "ZellijGate"), ("ZellijKnowledge", "ZellijKnowledge/app/", "ZellijKnowledge"), ("ZellijMemory", "ZellijMemory/app/", "ZellijMemory"), ("ZellijGraph", "ZellijGraph/app/", "ZellijGraph"), ("ZellijMonitor", "ZellijMonitor/app/", "ZellijMonitor"), ("AbdOps Core (guide)", "AbdOps-Core/", "AbdOps Core"), ("ZellijDesk", "ZellijDesk/", "ZellijDesk"), ("ZellijOps", "ZellijOps/", "ZellijOps"), ("ZellijDesk (overview)", "ZellijDesk/about/", "ZellijDesk")]
+ENDPOINTS = [("Zellij Studio", "", "Zellij Studio"), ("Studio Lab", "lab/", "Zellij Studio Lab"), ("RepoCity", "RepoCity/", "RepoCity"), ("ZellijProcess", "ZellijProcess/", "ZellijProcess"), ("ZellijGate", "zellijgate/app/", "ZellijGate"), ("ZellijKnowledge", "ZellijKnowledge/app/", "ZellijKnowledge"), ("ZellijMemory", "ZellijMemory/app/", "ZellijMemory"), ("ZellijGraph", "ZellijGraph/app/", "ZellijGraph"), ("ZellijMonitor", "ZellijMonitor/app/", "ZellijMonitor"), ("AbdOps Core (guide)", "AbdOps-Core/", "AbdOps Core"), ("ZellijDesk", "ZellijDesk/", "ZellijDesk"), ("ZellijOps", "ZellijOps/", "ZellijOps"), ("ZellijInfra", "ZellijInfra/", "ZellijInfra"), ("ZellijSecOps", "ZellijSecOps/", "ZellijSecOps"), ("ZellijDesk (overview)", "ZellijDesk/about/", "ZellijDesk")]
 
 def check(entry):
     name, path, marker = entry

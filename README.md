@@ -22,6 +22,9 @@ Independent open-source engineering tools by Abdelbarakh.
 
 - [ZellijOps](https://abdelbarakh.github.io/ZellijOps/) — Interactive DevSecOps workbench with real browser HTTP probes, CI/CD evidence and a rollback exercise. [Case study](https://abdelbarakh.github.io/case-studies/zellijops/).
 
+- [ZellijInfra](https://abdelbarakh.github.io/ZellijInfra/) — Offline IPv4 subnet planning with reproducible Terraform and Ansible configuration. [Case study](https://abdelbarakh.github.io/case-studies/zellijinfra/).
+- [ZellijSecOps](https://abdelbarakh.github.io/ZellijSecOps/) — Local Kubernetes manifest inspection with deterministic security findings and redacted reports. [Case study](https://abdelbarakh.github.io/case-studies/zellijsecops/).
+
 [Research Lab](https://abdelbarakh.github.io/lab/) · [Engineering journal](https://abdelbarakh.github.io/blog/) · [Benchmark center](https://abdelbarakh.github.io/benchmarks/) · [Service status](https://abdelbarakh.github.io/status/)
 
 Public status checks run every three hours, subject to runner availability, and during deployment. Results are HTTP probe snapshots, not an uptime guarantee.
