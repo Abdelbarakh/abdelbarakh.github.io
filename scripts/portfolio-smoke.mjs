@@ -16,7 +16,7 @@ try {
     const page=await context.newPage();
     await page.goto(base);
     const filters=page.locator('#projects .filter'), projects=page.locator('#projects .project[data-group]');
-    assert.equal(await projects.count(),19);
+    assert.equal(await projects.count(),22);
     const locale=page.locator('#studio-language');
     assert.equal(await locale.locator('option').count(),11);
     await locale.selectOption('ar');
@@ -37,17 +37,17 @@ try {
     assert.equal(await page.locator('#projects h2').textContent(),'Projects');
     const resources=page.locator('section:not(#projects) .project');
     assert.equal(await resources.count(),3);
-    for(const [filter,count] of [['engineering',12],['ai',7],['all',19]]){
+    for(const [filter,count] of [['engineering',15],['ai',7],['all',22]]){
       await page.locator('#projects [data-filter="'+filter+'"]').click();
       assert.equal(await projects.filter({visible:true}).count(),count);
       assert.equal(await resources.filter({visible:true}).count(),3,'Resources must not disappear');
     }
     const links=await projects.locator('a').evaluateAll(as=>as.filter(a=>a.textContent==='Case Study').map(a=>a.getAttribute('href')));
-    assert.equal(new Set(links).size,19);
+    assert.equal(new Set(links).size,22);
     await page.locator('#theme').click();
     assert(await page.locator('html').evaluate(el=>el.classList.contains('dark')));
     assert(links.includes("/case-studies/zellijdesk/"));
-    assert.equal(links.filter(link=>link.startsWith("/")).length,19);
+    assert.equal(links.filter(link=>link.startsWith("/")).length,22);
     for(const link of links.filter(link=>link.startsWith("/"))){
       const response=await page.goto(base+link);
       assert.equal(response.status(),200);
@@ -73,13 +73,14 @@ try {
     for(const [name,status] of [["ZellijNet", "Route available"], ["ZellijNOC", "Measurements analyzed"], ["ZellijPacket", "Capture analyzed"], ["ZellijNetAuto", "Drift detected"], ["ZellijMesh", "Policy evaluated"]]){await page.goto(base+"/"+name+"/");await page.waitForFunction(s=>document.querySelector("#status")?.textContent===s,status);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));await page.locator("#reset").click();assert.equal(await page.locator("#status").textContent(),status);}
     await page.goto(base+'/ZellijCloud/');await page.locator('#language').selectOption('en');await page.waitForFunction(()=>document.querySelector('#status')?.textContent==='Configuration valid');await page.locator('[data-provider="gcp"]').click();assert.match(await page.locator('tbody').textContent(),/google_compute_network/);await page.locator('#count').fill('100');assert(!await page.locator('#export').isEnabled());await page.locator('#reset').click();assert(await page.locator('#export').isEnabled());assert.equal(await page.locator('.graphnode').count(),9);await page.locator('[data-resource="aws_subnet.subnet_1"]').click();assert.match(await page.locator('.inspecthead').textContent(),/aws_subnet.subnet_1/);await page.locator('[data-view="map"]').click();await page.locator('.regionchoices button').filter({hasText:'germanywestcentral'}).click();assert.equal(await page.locator('#region').inputValue(),'germanywestcentral');await page.locator('[data-view="compare"]').click();await page.locator('#compare-add').click();assert.equal(await page.locator('.comparegrid article').count(),1);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
     await page.goto(base+'/ZellijKube/');await page.locator('#language').selectOption('en');await page.waitForFunction(()=>document.querySelector('#status')?.textContent==='Design valid');assert.equal(await page.locator('.plannedpods .pod').count(),3);await page.locator('[data-view="designer"]').click();await page.locator('#replicas').fill('99');assert(!await page.locator('#export').isEnabled());await page.locator('#reset').click();assert(await page.locator('#export').isEnabled());assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+    for(const n of ["ZellijFinOps","ZellijCloudSec","ZellijServerless"]){await page.goto(base+"/"+n+"/");await page.locator('#language').selectOption('en');if(n==="ZellijServerless"){await page.locator('#invoke').click();assert.match(await page.locator('tbody').textContent(),/success/);}else{await page.locator('#sample').click();assert(await page.locator('tbody tr').count()>0);}assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));}
     for(const path of ['/lab/','/blog/','/benchmarks/','/status/']){
       assert.equal((await page.goto(base+path)).status(),200);
       assert.equal(await page.locator('header a[href="/#about"]').count(),1);
       const mark=await page.locator('header .brand .mark').boundingBox();
       assert(mark.x>=0&&mark.x+mark.width<=width,'Header mark overflow: '+path);
     }
-    console.log('PASS viewport '+width+': filters, resource visibility, 19 local case pages, theme persistence/toggle and studio navigation.');
+    console.log('PASS viewport '+width+': filters, resource visibility, 22 local case pages, theme persistence/toggle and studio navigation.');
     await context.close();
   }
 } finally {await browser?.close();server.kill();}
