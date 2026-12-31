@@ -1,0 +1,1 @@
+export const sample={"zones": {"client": "10.10.0.2", "api": "10.10.0.3", "db": "10.10.0.4"}, "rules": [{"from": "client", "to": "api", "port": 443}, {"from": "api", "to": "db", "port": 5432}], "requests": [{"from": "client", "to": "api", "port": 443}, {"from": "client", "to": "db", "port": 5432}, {"from": "api", "to": "db", "port": 5432}]};

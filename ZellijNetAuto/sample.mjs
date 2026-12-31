@@ -1,0 +1,1 @@
+export const sample={"current": {"eth0": {"enabled": true, "vlan": 10, "mtu": 1500}, "eth1": {"enabled": false, "vlan": 20, "mtu": 1500}}, "desired": {"eth0": {"enabled": true, "vlan": 30, "mtu": 1500}, "eth1": {"enabled": true, "vlan": 20, "mtu": 9000}}};

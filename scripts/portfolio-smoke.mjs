@@ -16,7 +16,7 @@ try {
     const page=await context.newPage();
     await page.goto(base);
     const filters=page.locator('#projects .filter'), projects=page.locator('#projects .project[data-group]');
-    assert.equal(await projects.count(),12);
+    assert.equal(await projects.count(),17);
     const locale=page.locator('#studio-language');
     assert.equal(await locale.locator('option').count(),11);
     await locale.selectOption('ar');
@@ -37,17 +37,17 @@ try {
     assert.equal(await page.locator('#projects h2').textContent(),'Projects');
     const resources=page.locator('section:not(#projects) .project');
     assert.equal(await resources.count(),3);
-    for(const [filter,count] of [['engineering',5],['ai',7],['all',12]]){
+    for(const [filter,count] of [['engineering',10],['ai',7],['all',17]]){
       await page.locator('#projects [data-filter="'+filter+'"]').click();
       assert.equal(await projects.filter({visible:true}).count(),count);
       assert.equal(await resources.filter({visible:true}).count(),3,'Resources must not disappear');
     }
     const links=await projects.locator('a').evaluateAll(as=>as.filter(a=>a.textContent==='Case Study').map(a=>a.getAttribute('href')));
-    assert.equal(new Set(links).size,12);
+    assert.equal(new Set(links).size,17);
     await page.locator('#theme').click();
     assert(await page.locator('html').evaluate(el=>el.classList.contains('dark')));
     assert(links.includes("/case-studies/zellijdesk/"));
-    assert.equal(links.filter(link=>link.startsWith("/")).length,12);
+    assert.equal(links.filter(link=>link.startsWith("/")).length,17);
     for(const link of links.filter(link=>link.startsWith("/"))){
       const response=await page.goto(base+link);
       assert.equal(response.status(),200);
@@ -70,13 +70,15 @@ try {
     await page.goto(base+'/ZellijOps/v2/');await page.locator('#run').click();assert.match(await page.locator('#result').textContent(),/503/);await page.locator('#recover').click();assert(!/503/.test(await page.locator('#result').textContent()));assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
     await page.goto(base+'/ZellijInfra/');await page.locator('#language').selectOption('en');assert.match(await page.locator('#status').textContent(),/3 subnets/);await page.locator('#count').fill('65');await page.locator('#run').click();assert.match(await page.locator('#status').textContent(),/Invalid/);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
     await page.goto(base+'/ZellijSecOps/');await page.locator('#language').selectOption('en');assert.equal(await page.locator('#status').textContent(),'8 findings');await page.locator('#safe').click();assert.equal(await page.locator('#status').textContent(),'0 findings');assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+    for(const [name,status] of [["ZellijNet", "Route available"], ["ZellijNOC", "Measurements analyzed"], ["ZellijPacket", "Capture analyzed"], ["ZellijNetAuto", "Drift detected"], ["ZellijMesh", "Policy evaluated"]]){await page.goto(base+"/"+name+"/");await page.waitForFunction(s=>document.querySelector("#status")?.textContent===s,status);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));await page.locator("#reset").click();assert.equal(await page.locator("#status").textContent(),status);}
     for(const path of ['/lab/','/blog/','/benchmarks/','/status/']){
       assert.equal((await page.goto(base+path)).status(),200);
       assert.equal(await page.locator('header a[href="/#about"]').count(),1);
       const mark=await page.locator('header .brand .mark').boundingBox();
       assert(mark.x>=0&&mark.x+mark.width<=width,'Header mark overflow: '+path);
     }
-    console.log('PASS viewport '+width+': filters, resource visibility, 12 local case pages, theme persistence/toggle and studio navigation.');
+    console.log('PASS viewport '+width+': filters, resource visibility, 17 local case pages, theme persistence/toggle and studio navigation.');
     await context.close();
   }
 } finally {await browser?.close();server.kill();}
+

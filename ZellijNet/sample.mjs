@@ -1,0 +1,1 @@
+export const sample={"nodes": ["Client", "Access", "Core-A", "Core-B", "Server"], "links": [["Client", "Access", 1], ["Access", "Core-A", 2], ["Access", "Core-B", 5], ["Core-A", "Server", 2], ["Core-B", "Server", 1]], "source": "Client", "destination": "Server", "disabled": []};

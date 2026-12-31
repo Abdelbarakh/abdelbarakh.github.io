@@ -1,0 +1,1 @@
+export const sample={"samples": [{"service": "API", "ok": true, "ms": 12}, {"service": "API", "ok": false, "ms": null}, {"service": "API", "ok": true, "ms": 18}, {"service": "Database", "ok": true, "ms": 4}, {"service": "Database", "ok": true, "ms": 5}]};
