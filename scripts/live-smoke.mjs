@@ -17,11 +17,11 @@ try{
   let ready=false;
   for(let i=0;i<12;i++){
     await go('/?qa='+Date.now());
-    if(await page.locator('#projects .project[data-project="zellijmesh"]').count()){ready=true;break;}
+    if(await page.locator('#projects .project[data-project="zellijcloud"]').count()){ready=true;break;}
     await delay(5000);
   }
   assert(ready,'Deployed portfolio revision not available');
-  assert.equal(await page.locator('#projects .project').count(),17);
+  assert.equal(await page.locator('#projects .project').count(),18);
   await shot('portfolio-desktop-light');
   await page.locator('#theme').click();
   await shot('portfolio-desktop-dark');
@@ -40,6 +40,7 @@ try{
   await go('/ZellijInfra/');await page.locator('#language').selectOption('en');assert.match(await page.locator('#status').textContent(),/3 subnets/);await page.locator('#count').fill('65');await page.locator('#run').click();assert.match(await page.locator('#status').textContent(),/Invalid/);await page.locator('#reset').click();await shot('zellijinfra-workbench');
   await go('/ZellijSecOps/');await page.locator('#language').selectOption('en');assert.equal(await page.locator('#status').textContent(),'8 findings');await page.locator('#safe').click();assert.equal(await page.locator('#status').textContent(),'0 findings');await shot('zellijsecops-workbench');
   for(const [name,status] of [["ZellijNet", "Route available"], ["ZellijNOC", "Measurements analyzed"], ["ZellijPacket", "Capture analyzed"], ["ZellijNetAuto", "Drift detected"], ["ZellijMesh", "Policy evaluated"]]){await go("/"+name+"/");await page.waitForFunction(s=>document.querySelector("#status")?.textContent===s,status);await shot(name.toLowerCase()+"-workbench");await go("/case-studies/"+name.toLowerCase()+"/");await has("Verified results");await shot(name.toLowerCase()+"-case-study");}
+  await go('/ZellijCloud/');await page.locator('#language').selectOption('en');await page.waitForFunction(()=>document.querySelector('#status')?.textContent==='Configuration valid');await page.locator('[data-provider="azure"]').click();assert.match(await page.locator('tbody').textContent(),/azurerm_virtual_network/);await page.locator('#compute').check();const downloaded=page.waitForEvent('download');await page.locator('#export').click();const file=await downloaded;assert.equal(file.suggestedFilename(),'main.tf.json');await shot('zellijcloud-workbench');await go('/case-studies/zellijcloud/');await has('Verified results');await shot('zellijcloud-case-study');
   await go('/status/');await page.getByRole('link',{name:'ZellijDesk',exact:true}).waitFor();await has('Static HTTP probes only; backend services and integrations are not monitored.');
   await go('/RepoCity/');await page.getByRole('button',{name:/Architecture/}).click();await page.getByRole('textbox',{name:'Search files'}).fill('zz-no-match-qa');await has('0 visible files');await page.getByRole('button',{name:'Clear filters'}).click();await has('18 visible files');
   console.log('PASS RepoCity empty and reset');

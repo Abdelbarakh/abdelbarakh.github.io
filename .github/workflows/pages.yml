@@ -26,13 +26,13 @@ jobs:
           mkdir -p _site
           cp index.html sitemap.xml robots.txt .nojekyll _site/
           cp -r lab _site/lab
-          cp -r blog benchmarks status abdops case-studies ZellijOps ZellijInfra ZellijSecOps ZellijNet ZellijNOC ZellijPacket ZellijNetAuto ZellijMesh _site/
+          cp -r blog benchmarks status abdops case-studies ZellijOps ZellijInfra ZellijSecOps ZellijNet ZellijNOC ZellijPacket ZellijNetAuto ZellijMesh ZellijCloud _site/
           python3 scripts/test_locales.py
           python3 scripts/check_status.py
           test -s _site/status/status.json
           test -s _site/index.html
           test -s _site/lab/index.html
-          test "$(find _site/case-studies -name index.html | wc -l)" -eq 17
+          test "$(find _site/case-studies -name index.html | wc -l)" -eq 18
       - name: Verify portfolio on desktop and mobile
         if: github.event_name != 'schedule'
         run: |
